@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
+import DemoCards from "@/components/work/DemoCards";
 import WorkTimeline from "@/components/work/WorkTimeline";
 import { LinkButtons, VideoThumb, videoOf } from "@/components/work/ProjectLinks";
 import { archive, experience, lessons, type Kind } from "@/content/work";
@@ -25,14 +26,6 @@ const fromExperience = (org: string, title: string, aside?: string): Card => {
     aside,
   };
 };
-
-const fromArchive = (title: string): Card => {
-  const a = archive.find((x) => x.title === title)!;
-  return { id: slugify(a.title), title: a.title, meta: `${a.year} · ${a.kind}`, note: a.note, links: a.links ?? [] };
-};
-
-// Things you can watch first: these lead the page.
-const demos: Card[] = ["Rabbithole", "Ember", "LinkedIn Mentor", "Daylee"].map(fromArchive);
 
 // The deepest work, written up properly.
 const caseStudies: Card[] = [
@@ -99,22 +92,9 @@ export default function WorkPage() {
 
         <section aria-labelledby="built" className="mt-12">
           <Heading id="built">Built and shipped</Heading>
-          <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {demos.map((c) => {
-              const video = videoOf(c.links);
-              return (
-                <li key={c.id} id={c.id} className="sheet flex scroll-mt-24 flex-col p-4 target:outline-2 target:outline-ballpoint">
-                  {video && <VideoThumb video={video} title={c.title} />}
-                  <p className="mt-4 text-[14px] text-graphite-soft">{c.meta}</p>
-                  <h3 className="lettering mt-0.5 text-[28px] leading-[34px] text-graphite">{c.title}</h3>
-                  <p className="mt-2 text-[16px] leading-[24px] text-graphite">{c.note}</p>
-                  <div className="mt-auto pt-4">
-                    <LinkButtons links={c.links} size="sm" emphasize />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="mt-6">
+            <DemoCards withIds />
+          </div>
 
           <h3 className="mt-12 text-[15px] font-semibold tracking-wide text-graphite-soft uppercase">Case studies</h3>
           <ul className="mt-3 grid grid-cols-1 gap-5 md:grid-cols-2">

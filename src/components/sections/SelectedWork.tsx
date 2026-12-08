@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DemoCards from "@/components/work/DemoCards";
 
 function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -109,32 +110,17 @@ const SelectedWork = () => (
       </div>
     </article>
 
-    {/* Older experiments, compact */}
-    <article className="py-10">
-      <h3 className="lettering text-[22px] leading-[28px] text-graphite">Earlier experiments with data</h3>
-      <ul className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <li>
-          <p className="text-[15px] text-graphite-soft">2023</p>
-          <p className="font-semibold text-graphite">Forecasting US electricity demand</p>
-          <p className="max-w-[48ch] text-graphite-soft">
-            XGBoost against Prophet on hourly PJM data. XGBoost won comfortably: 9.2% error against
-            16.5%.{" "}
-            <a className="ink-link" href="https://medium.com/@tdahya2/predicting-us-electricity-usage-a-comparison-of-two-approaches-34303b81a4aa" target="_blank" rel="noopener noreferrer">Write-up</a>
-          </p>
-        </li>
-        <li>
-          <p className="text-[15px] text-graphite-soft">2023</p>
-          <p className="font-semibold text-graphite">Forecasting bandwidth for smarter routing</p>
-          <p className="max-w-[48ch] text-graphite-soft">
-            Predicted internet bandwidth demand from ITU data, as a first step towards routing
-            traffic better in under-served regions.{" "}
-            <a className="ink-link" href="https://tksworld.notion.site/Optimizing-Internet-Routing-Algorithms-with-Gradient-Boosting-411d4952f5704639b70b807c7185c58c" target="_blank" rel="noopener noreferrer">Write-up</a>
-          </p>
-        </li>
-      </ul>
-      <p className="mt-8">
-        <Link href="/projects" className="ink-link">Every project, with demos, live sites and code</Link>
-      </p>
+    {/* Things you can watch: the same cards as the top of /projects */}
+    <article className="pt-12">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <h3 className="lettering text-[28px] leading-[36px] text-graphite">Demos you can watch</h3>
+        <Link href="/projects" className="ink-link">
+          Every project, with demos, live sites and code
+        </Link>
+      </div>
+      <div className="mt-6">
+        <DemoCards />
+      </div>
     </article>
   </section>
 );
