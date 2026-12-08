@@ -129,7 +129,7 @@ export default function RabbitholePage() {
         </div>
 
         <p className="mt-12">
-          <Link href="/work" className="ink-link">Back to all work</Link>
+          <Link href="/projects" className="ink-link">Back to all projects</Link>
         </p>
       </article>
     </PageShell>

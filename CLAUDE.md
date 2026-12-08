@@ -23,11 +23,11 @@ Case studies are hand-written pages, deliberately not one template.
 
 **Pages:**
 - `/`: hero with a photo, the interactive map (`components/map/HeadMap.tsx`), selected work, open questions, writing picks, off the clock
-- `/work`: case studies, a filterable timeline and list of everything (`components/work/WorkIndex.tsx`), and the lessons table
-- case studies: `/work/clinic-agents`, `/work/palantir` (featured), `/work/rabbithole` (still live, linked from the archive only)
+- `/projects` (renamed from `/work`, which redirects): built for people who want to see shipped work. "Built and shipped" first: video demo cards for the `featured: true` archive entries, then the clinic and Palantir case-study cards. Every link labelled Demo/Video/Pitch/Walkthrough gets a clickable thumbnail (`videoOf`/`VideoThumb`; YouTube thumbnails come from the video id, Loom ones are listed in `loomThumbs`, and `youtubeFrame` swaps out a blank default frame). Every video on youtube.com/@tehseen__ should be linked to its project. Each card also has demo/live/code buttons (`components/work/ProjectLinks.tsx` orders links: demo, live, case study, code, then the rest). Then "Pitches that won" (archive entries with `spotlight.outcome`: BenchSci and Photonix, labelled as pitches, placed after the builds on purpose), then smaller builds and the other pitches and competitions (kept apart from real builds, with video rows sorted first), a timeline that starts collapsed (`components/work/WorkTimeline.tsx`), and the lessons table. There's deliberately no work-experience list: jobs show up on /about and the homepage map
+- case studies: `/projects/clinic-agents`, `/projects/palantir`, `/projects/rabbithole`
 - `/writing`: filterable, with a by-month strip (`components/writing/WritingIndex.tsx`)
 - `/about`: prose plus a world map of places. Land is drawn at build time with d3-geo and world-atlas (`components/about/PlacesMap.tsx`); only the pins ship JS
-- Old `/projects/*` URLs redirect in `next.config.ts`.
+- Redirects in `next.config.ts`: `/work/*` → `/projects/*`, and the pre-redesign `/projects/<slug>` detail pages go to their row on /projects. Don't add a `/projects/:slug*` catch-all: it would swallow the real case-study routes.
 
 **Design system** (`src/app/globals.css`):
 - Engineering-notebook look: `.paper` grid, `.sheet` reading surface, `.prose-notebook` for long-form serif text, `.lettering` condensed headings, `.pen` handwritten notes (Kalam), `.print` taped photos.

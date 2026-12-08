@@ -69,7 +69,7 @@ const SelectedWork = () => (
           </div>
         </dl>
         <p className="mt-6">
-          <Link href="/work/clinic-agents" className="ink-link text-[18px]">
+          <Link href="/projects/clinic-agents" className="ink-link text-[18px]">
             How it worked, and what was hard
           </Link>
         </p>
@@ -102,7 +102,7 @@ const SelectedWork = () => (
           </li>
         </ul>
         <p className="mt-5">
-          <Link href="/work/palantir" className="ink-link">
+          <Link href="/projects/palantir" className="ink-link">
             More on what the work was like
           </Link>
         </p>
@@ -133,7 +133,7 @@ const SelectedWork = () => (
         </li>
       </ul>
       <p className="mt-8">
-        <Link href="/work" className="ink-link">Everything else, including internships and the hackathon pile</Link>
+        <Link href="/projects" className="ink-link">Every project, with demos, live sites and code</Link>
       </p>
     </article>
   </section>

@@ -13,7 +13,7 @@ export default function CaseHeader({
   return (
     <header className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
       <p>
-        <Link href="/work" className="ink-link text-[15px]">Work</Link>
+        <Link href="/projects" className="ink-link text-[15px]">Projects</Link>
       </p>
       <h1 className="lettering mt-4 max-w-[20ch] text-[44px] leading-[52px] text-graphite sm:text-[60px] sm:leading-[68px]">
         {title}

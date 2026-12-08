@@ -16,7 +16,7 @@ export const site = {
   },
   nav: [
     { name: "Home", href: "/" },
-    { name: "Work", href: "/work" },
+    { name: "Projects", href: "/projects" },
     { name: "Writing", href: "/writing" },
     { name: "About", href: "/about" },
   ],
@@ -84,7 +84,7 @@ export const places: {
     lon: -74.0,
     lat: 40.7,
     story: "A summer at Palantir, on AI document workflows and procurement forecasting.",
-    link: { label: "More on the work", href: "/work/palantir" },
+    link: { label: "More on the work", href: "/projects/palantir" },
   },
   {
     id: "moshi",

@@ -29,14 +29,14 @@ export const nodes: MapNode[] = [
     type: "work",
     label: "Clinic receptionist agents",
     note: "Voice and SMS agents for eight pediatric autism clinics in North Carolina, 2025. I led it and built the voice agent and most of the SMS side.",
-    link: { label: "Read the case study", href: "/work/clinic-agents" },
+    link: { label: "Read the case study", href: "/projects/clinic-agents" },
   },
   {
     id: "palantir",
     type: "work",
     label: "Palantir",
     note: "Summer 2026 in New York as a deployment strategist intern: AI document workflows for an insurance customer, then procurement forecasting for a medical-supply one.",
-    link: { label: "More on the work", href: "/work/palantir" },
+    link: { label: "More on the work", href: "/projects/palantir" },
   },
   {
     id: "benchsci",
@@ -55,7 +55,7 @@ export const nodes: MapNode[] = [
     type: "project",
     label: "Rabbithole",
     note: "A research tool that turns one question into a branching map. Third place at Neo Hackathon 2025, built by three of us.",
-    link: { label: "How it works", href: "/work/rabbithole" },
+    link: { label: "How it works", href: "/projects/rabbithole" },
   },
   {
     id: "dcp",

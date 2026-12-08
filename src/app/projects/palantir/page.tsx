@@ -72,7 +72,7 @@ export default function PalantirPage() {
           </div>
         </div>
         <p className="mx-auto mt-12 max-w-[760px] lg:mx-0 lg:ml-[8%]">
-          <Link href="/work" className="ink-link">Back to all work</Link>
+          <Link href="/projects" className="ink-link">Back to all projects</Link>
         </p>
       </article>
     </PageShell>

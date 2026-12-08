@@ -86,7 +86,7 @@ export default function AboutPage() {
               The interesting parts rarely fit neatly into a software requirements document.
             </p>
             <p>
-              <Link href="/work/clinic-agents">More about what we built.</Link>
+              <Link href="/projects/clinic-agents">More about what we built.</Link>
             </p>
 
             <h2>What I&apos;m curious about</h2>

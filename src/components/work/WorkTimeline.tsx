@@ -1,24 +1,24 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { archive, experience, type Kind } from "@/content/work";
 
-// Everything I've done, on one timeline and in one list, filterable by what kind of thing it was.
+// Everything I've done on one timeline. Collapsed by default: it's context, not the main event.
+// Each mark links to the matching card or row id on /projects.
 
-type Group = "Jobs" | "Hackathons and competitions" | "Side projects" | "Learning projects";
+type Group = "Case studies" | "Hackathons and competitions" | "Side projects" | "Learning projects";
 
 const groupOf: Record<Kind, Group> = {
-  Internship: "Jobs",
-  "Project lead": "Jobs",
-  Investing: "Jobs",
+  Internship: "Case studies",
+  "Project lead": "Case studies",
+  Investing: "Case studies",
   Hackathon: "Hackathons and competitions",
   "Case competition": "Hackathons and competitions",
   "Competition pitch": "Hackathons and competitions",
   "Side project": "Side projects",
   "Learning project": "Learning projects",
 };
-const groups: Group[] = ["Jobs", "Hackathons and competitions", "Side projects", "Learning projects"];
+const groups: Group[] = ["Case studies", "Hackathons and competitions", "Side projects", "Learning projects"];
 
 type Entry = {
   slug: string;
@@ -50,7 +50,7 @@ const toYear = (ym: string) => Number(ym.slice(0, 4)) + (Number(ym.slice(5, 7)) 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const entries: Entry[] = [
-  ...experience.map((e) => ({
+  ...experience.filter((e) => e.href).map((e) => ({
     slug: slugify(e.org),
     title: e.org,
     subtitle: e.role,
@@ -83,7 +83,7 @@ const PW = 1000;
 const GUTTER = 170; // row labels live in the left gutter
 const x = (year: number) => GUTTER + ((year - Y0) / (Y1 - Y0)) * (PW - GUTTER);
 
-// Jobs overlap, so give them lanes.
+// Case studies can overlap, so give them lanes.
 function laneJobs(list: Entry[]) {
   const lanes: number[] = [];
   return [...list]
@@ -106,13 +106,13 @@ function spreadByYear(list: Entry[]) {
 }
 
 function Timeline({ active, focus, setFocus }: { active: Group | null; focus: string | null; setFocus: (s: string | null) => void }) {
-  const jobs = laneJobs(entries.filter((e) => e.group === "Jobs"));
+  const jobs = laneJobs(entries.filter((e) => e.group === "Case studies"));
   const jobLanes = Math.max(...jobs.map((j) => j.lane)) + 1;
   const rowH = 30;
   const rows: { group: Group; top: number; h: number }[] = [];
   let top = 40;
   for (const g of groups) {
-    const h = g === "Jobs" ? jobLanes * rowH + 14 : 40;
+    const h = g === "Case studies" ? jobLanes * rowH + 14 : 40;
     rows.push({ group: g, top, h });
     top += h + 78;
   }
@@ -120,7 +120,7 @@ function Timeline({ active, focus, setFocus }: { active: Group | null; focus: st
   const dim = (g: Group) => (active && active !== g ? 0.18 : 1);
 
   return (
-    <svg viewBox={`0 0 ${PW} ${H}`} className="w-full overflow-visible" role="img" aria-label="Timeline of jobs and projects from 2022 to 2026">
+    <svg viewBox={`0 0 ${PW} ${H}`} className="w-full overflow-visible" role="img" aria-label="Timeline of projects from 2022 to 2026">
       {/* Year rules, like the major lines on the paper */}
       {Array.from({ length: Y1 - Y0 + 1 }, (_, i) => Y0 + i).map((y) => (
         <g key={y}>
@@ -140,11 +140,11 @@ function Timeline({ active, focus, setFocus }: { active: Group | null; focus: st
       {rows.map(({ group, top }) => (
         <g key={group} opacity={dim(group)} style={{ transition: "opacity 150ms" }}>
           {(group === "Hackathons and competitions" ? ["Hackathons and", "competitions"] : [group]).map((line, i) => (
-            <text key={line} x={0} y={top + (group === "Jobs" ? 22 : 20) + i * 17} fontSize={14} fontWeight={600} fill="var(--graphite)">
+            <text key={line} x={0} y={top + (group === "Case studies" ? 22 : 20) + i * 17} fontSize={14} fontWeight={600} fill="var(--graphite)">
               {line}
             </text>
           ))}
-          {group === "Jobs"
+          {group === "Case studies"
             ? jobs.map(({ e, lane }) => {
                 const y = top + 12 + lane * rowH;
                 const lit = focus === e.slug;
@@ -182,85 +182,27 @@ function Timeline({ active, focus, setFocus }: { active: Group | null; focus: st
   );
 }
 
-export default function WorkIndex() {
-  const [active, setActive] = useState<Group | null>(null);
+export default function WorkTimeline() {
   const [focus, setFocus] = useState<string | null>(null);
-  const shown = entries.filter((e) => !active || e.group === active);
-
   return (
-    <div>
-      <div role="group" aria-label="Filter by kind" className="flex flex-wrap gap-2">
-        {[null, ...groups].map((g) => {
-          const count = g ? entries.filter((e) => e.group === g).length : entries.length;
-          const on = active === g;
-          return (
-            <button
-              key={g ?? "all"}
-              type="button"
-              aria-pressed={on}
-              onClick={() => setActive(g)}
-              className={`rounded-[3px] border-[1.5px] px-3 py-1 text-[15px] ${
-                on ? "border-ballpoint bg-ballpoint text-white" : "border-graphite/50 bg-sheet text-graphite hover:border-graphite"
-              }`}
-            >
-              {g ?? "Everything"} <span className={`tabular ${on ? "text-white/80" : "text-graphite-soft"}`}>{count}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="sheet mt-6 hidden px-6 pt-6 pb-8 md:block">
-        <Timeline active={active} focus={focus} setFocus={setFocus} />
+    <details className="group sheet">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-graphite [&::-webkit-details-marker]:hidden">
+        <span>
+          <span className="font-semibold">See it all on a timeline</span>
+          <span className="ml-3 text-[15px] text-graphite-soft">2022 to now, {entries.length} things</span>
+        </span>
+        <span aria-hidden="true" className="shrink-0 text-[15px] font-semibold text-ballpoint">
+          <span className="group-open:hidden">Show ▾</span>
+          <span className="hidden group-open:inline">Hide ▴</span>
+        </span>
+      </summary>
+      <div className="hidden px-6 pb-8 md:block">
+        <Timeline active={null} focus={focus} setFocus={setFocus} />
         <p className="mt-3 text-[14px] text-graphite-soft">
-          Jobs are drawn to the month. Projects are only placed by year. Click one to jump to it.
+          Case studies are drawn to the month. Projects are only placed by year. Click one to jump to it.
         </p>
       </div>
-
-      <ul className="mt-8">
-        {shown.map((e) => (
-          <li
-            key={e.slug}
-            id={e.slug}
-            onMouseEnter={() => setFocus(e.slug)}
-            onMouseLeave={() => setFocus(null)}
-            className={`grid scroll-mt-24 grid-cols-1 gap-x-6 gap-y-1 border-b border-grid-major px-2 py-5 transition-colors target:bg-[#e6eafb] md:grid-cols-[13rem_1fr] ${
-              focus === e.slug ? "bg-sheet" : ""
-            }`}
-          >
-            <div className="text-[15px] text-graphite-soft">
-              <p className="tabular">{e.when}</p>
-              <p>{e.kind}</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-graphite">
-                {e.title}
-                {e.subtitle && <span className="font-normal text-graphite-soft">, {e.subtitle}</span>}
-              </h3>
-              <p className="max-w-[64ch] text-graphite">{e.note}</p>
-              {(e.href || e.links) && (
-                <p className="mt-1 flex flex-wrap gap-x-5 text-[15px]">
-                  {e.href && (
-                    <Link href={e.href} className="ink-link">
-                      Case study
-                    </Link>
-                  )}
-                  {e.links?.map((l) =>
-                    l.href.startsWith("/") ? (
-                      <Link key={l.href} href={l.href} className="ink-link">
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <a key={l.href} href={l.href} className="ink-link" target="_blank" rel="noopener noreferrer">
-                        {l.label}
-                      </a>
-                    ),
-                  )}
-                </p>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+      <p className="px-6 pb-5 text-[15px] text-graphite-soft md:hidden">The timeline needs a wider screen.</p>
+    </details>
   );
 }

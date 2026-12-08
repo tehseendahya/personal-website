@@ -18,6 +18,11 @@ export type ArchiveEntry = {
   kind: Kind;
   note: string;
   links?: { label: string; href: string }[];
+  // Shipped things people can click through to. These get cards at the top of /projects.
+  featured?: boolean;
+  // Pitches whose result is the point. They get their own row on /projects, after the builds.
+  // `outcome` is the headline: keep it to what actually happened.
+  spotlight?: { outcome: string };
 };
 
 export const experience: {
@@ -51,7 +56,7 @@ export const experience: {
     where: "New York",
     summary:
       "Built AI document-extraction and classification workflows for an insurance customer, then procurement forecasting for a medical-supply customer.",
-    href: "/work/palantir",
+    href: "/projects/palantir",
   },
   {
     org: "Clinic receptionist agents",
@@ -63,7 +68,7 @@ export const experience: {
     where: "North Carolina",
     summary:
       "Voice and SMS agents for eight pediatric autism clinics. Scoped it, ran it, built the voice agent and most of the SMS system, then handed it off.",
-    href: "/work/clinic-agents",
+    href: "/projects/clinic-agents",
   },
   {
     org: "Fastbreak AI",
@@ -106,26 +111,39 @@ export const archive: ArchiveEntry[] = [
     year: "2026",
     kind: "Side project",
     note: "A personal CRM that maps your network so you can find warm introductions. Won $1,500 from Duke Venture Group.",
-    links: [{ label: "Live", href: "https://ember-network.vercel.app" }],
+    featured: true,
+    links: [
+      { label: "Demo", href: "https://youtu.be/LLPPpxk0-ZA" },
+      { label: "Live", href: "https://ember-network.vercel.app" },
+    ],
   },
   {
     title: "Rabbithole",
     year: "2025",
     kind: "Hackathon",
     note: "Turns a research question into an explorable mind map. 3rd place at Neo Hackathon 2025, with two teammates.",
-    links: [{ label: "Case study", href: "/work/rabbithole" }],
+    featured: true,
+    links: [
+      { label: "Demo", href: "https://youtu.be/xVqi0sJ7xJU" },
+      { label: "Live", href: "https://rabbithole-cl.vercel.app" },
+      { label: "Code", href: "https://github.com/tehseendahya/rabbithole" },
+      { label: "Case study", href: "/projects/rabbithole" },
+    ],
   },
   {
     title: "LinkedIn Mentor",
     year: "2024",
     kind: "Side project",
     note: "An agent that matches students with mentors using LinkedIn profiles. Presented at LinkedIn HQ to co-founder Allen Blue.",
+    featured: true,
+    links: [{ label: "Demo", href: "https://youtu.be/lPM3sNcc-Jw" }],
   },
   {
     title: "Daylee",
     year: "2024",
     kind: "Side project",
     note: "Founders post one update a day, publicly, and keep a streak going. Built solo with Next.js and Supabase.",
+    featured: true,
     links: [
       { label: "Demo", href: "https://www.loom.com/share/6ac44bc0f1f648fda3526a186f33fb4f" },
       { label: "Code", href: "https://github.com/tehseendahya/daylee" },
@@ -173,6 +191,7 @@ export const archive: ArchiveEntry[] = [
     title: "BenchSci case competition",
     year: "2023",
     kind: "Case competition",
+    spotlight: { outcome: "Won the finals, and it got me hired" },
     note: "With a team of five, interviewed 15+ BenchSci employees and pitched our solution in the finals. We won, which led to my internship there.",
     links: [{ label: "Final pitch", href: "https://www.youtube.com/watch?v=6bFD5ksRM6w" }],
   },
@@ -180,10 +199,11 @@ export const archive: ArchiveEntry[] = [
     title: "Photonix",
     year: "2023",
     kind: "Competition pitch",
+    spotlight: { outcome: "Most Impactful, Moonshot Challenge '23" },
     note: "A team concept for using excimer lasers to break down ground-level ozone. Won Most Impactful at Moonshot Challenge '23. Nothing was built; it was a pitch.",
     links: [
       { label: "Article", href: "https://medium.com/@tdahya2/can-lasers-put-an-end-to-climate-change-b566a915da60" },
-      { label: "Video", href: "https://www.youtube.com/watch?v=3LYy043jBY4" },
+      { label: "Pitch", href: "https://www.youtube.com/watch?v=3LYy043jBY4" },
     ],
   },
   {
@@ -192,6 +212,7 @@ export const archive: ArchiveEntry[] = [
     kind: "Learning project",
     note: "NFT event tickets on a local Ethereum network, built from a tutorial base to learn Solidity and Hardhat.",
     links: [
+      { label: "Demo", href: "https://youtu.be/1a7QcINN6GQ" },
       { label: "Article", href: "https://medium.com/@tdahya2/no-more-scalping-ecd045215e48" },
       { label: "Code", href: "https://github.com/tehseendahya/EventChain-fullstack" },
     ],
@@ -214,6 +235,7 @@ export const archive: ArchiveEntry[] = [
     kind: "Learning project",
     note: "A tutorial-based dApp for posting messages on-chain, built with React and Solidity on the Goerli testnet.",
     links: [
+      { label: "Video", href: "https://youtu.be/fKB0EislgSo" },
       { label: "Article", href: "https://medium.com/@tdahya2/the-social-network-of-the-future-web3-0s-twitter-71bd1833e918" },
       { label: "Code", href: "https://github.com/tehseendahya/Web3.0-s-Twitter-Backend." },
     ],
@@ -233,6 +255,7 @@ export const archive: ArchiveEntry[] = [
     kind: "Learning project",
     note: "A small Circom circuit (prove you know three factors of a number) to learn how zero-knowledge proofs work.",
     links: [
+      { label: "Walkthrough", href: "https://youtu.be/d0XQk1h-ork" },
       { label: "Article", href: "https://medium.com/@tdahya2/creating-a-zk-snark-with-circom-2-0-2095e48c6784" },
       { label: "Code", href: "https://github.com/tehseendahya/simple-zk-proof" },
     ],
