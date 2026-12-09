@@ -1,5 +1,5 @@
 import Link from "next/link";
-import DemoCards from "@/components/work/DemoCards";
+import DemoCards, { homeTitles } from "@/components/work/DemoCards";
 
 function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -110,16 +110,16 @@ const SelectedWork = () => (
       </div>
     </article>
 
-    {/* Things you can watch: the same cards as the top of /projects */}
+    {/* The best videos: two builds, then the two pitches that won (labelled as pitches) */}
     <article className="pt-12">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <h3 className="lettering text-[28px] leading-[36px] text-graphite">Demos you can watch</h3>
+        <h3 className="lettering text-[28px] leading-[36px] text-graphite">Worth watching</h3>
         <Link href="/projects" className="ink-link">
           Every project, with demos, live sites and code
         </Link>
       </div>
       <div className="mt-6">
-        <DemoCards />
+        <DemoCards titles={homeTitles} />
       </div>
     </article>
   </section>
